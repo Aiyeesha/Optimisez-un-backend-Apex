@@ -1,0 +1,42 @@
+
+
+=== Test Results
+TEST NAME                                                                      OUTCOME  MESSAGE  RUNTIME (MS)
+─────────────────────────────────────────────────────────────────────────────  ───────  ───────  ────────────
+OrderTriggerHandlerTest.test_RevenueCumulative_MultipleOrders                  Pass              953         
+MyTeamOrdersControllerTest.test_getTeamOrders_and_TotalSum                     Pass              2255        
+UpdateAllAccountsSchedulerTest.test_manual_schedule_executesSchedulerLogic     Pass              297         
+UpdateAllAccountsSchedulerTest.test_scheduleWeeklyBatch_createsJob             Pass              312         
+UpdateAllAccountsBatchTest.test_batch_adds_revenue_to_existing_CA              Pass              1529        
+UpdateAllAccountsBatchTest.test_batch_performance_with_500_accounts            Pass              29172       
+UpdateAllAccountsBatchTest.test_batch_with_activated_orders_but_no_orderitems  Pass              534         
+UpdateAllAccountsBatchTest.test_batch_with_no_activated_orders                 Pass              667         
+
+
+=== Apex Code Coverage by Class
+CLASSES                     PERCENT  UNCOVERED LINES
+──────────────────────────  ───────  ───────────────
+AccountService              100%                    
+OrderTriggerHandler         91%      23,25,32,33,34 
+MyTeamOrdersController      93%      13             
+UpdateAllAccountsScheduler  80%      23,24          
+UpdateAllAccountsBatch      100%                    
+TriggerHelper               75%      15,16          
+OrderTrigger                100%                    
+
+
+=== Test Summary
+NAME                 VALUE                               
+───────────────────  ────────────────────────────────────
+Outcome              Passed                              
+Tests Ran            8                                   
+Pass Rate            100%                                
+Fail Rate            0%                                  
+Skip Rate            0%                                  
+Test Run Id          707d200000BwOYN                     
+Test Setup Time      0 ms                                
+Test Execution Time  35110 ms                            
+Test Total Time      35110 ms                            
+Org Id               00Dd200000BWhNAEA1                  
+Username             ai.dahoumane@playful-bear-bv0i3j.com
+Org Wide Coverage    89%                                 
