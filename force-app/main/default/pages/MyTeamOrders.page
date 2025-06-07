@@ -1,7 +1,41 @@
-<apex:page controller="MyTeamOrdersController" >
-    <div>
-        <h1>
-            Sum of my team orders: <apex:outputText value="{!SumOders}" />
-        </h1>
-    </div>
+<apex:page controller="MyTeamOrdersController"
+           showHeader="true" sidebar="false"
+           docType="html-5.0">
+
+  <!-- Formulaire unique pour tous les composants post-back -->
+  <apex:form>
+
+    <apex:pageBlock title="Commandes de l’équipe">
+
+      <!-- Bouton Rafraîchir -->
+      <apex:pageBlockButtons location="top">
+        <apex:commandButton action="{!refresh}" value="Rafraîchir"/>
+      </apex:pageBlockButtons>
+
+      <!-- Tableau des commandes -->
+      <apex:pageBlockTable value="{!teamOrders}" var="o">
+        <apex:column headerValue="Numéro">
+          <apex:outputLink value="/{!o.Id}">{!o.Name}</apex:outputLink>
+        </apex:column>
+        <apex:column value="{!o.Status}"      headerValue="Statut"/>
+        <apex:column value="{!o.TotalAmount}" headerValue="Montant total"/>
+        <apex:column headerValue="Compte">
+          {!o.Account.Name}
+        </apex:column>
+      </apex:pageBlockTable>
+
+      <!-- Récapitulatif -->
+      <apex:pageBlockSection title="Récapitulatif">
+        <apex:outputLabel value="Total des commandes activées :"/>
+        <apex:outputText value="{!totalOrderSum}" />
+      </apex:pageBlockSection>
+
+      <!-- Message si la liste est vide : on vérifie la taille -->
+      <apex:outputPanel rendered="{!teamOrders.size == 0}">
+        <p>Aucune commande activée trouvée pour votre équipe.</p>
+      </apex:outputPanel>
+
+    </apex:pageBlock>
+
+  </apex:form>
 </apex:page>
