@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+    <testsuite name="force.apex" timestamp="2025-05-05T20:20:24.000Z" hostname="https://playful-bear-bv0i3j-dev-ed.trailblaze.my.salesforce.com" tests="8" failures="0"  errors="0"  time="35.11">
+        <properties>
+            <property name="outcome" value="Successful"/>
+            <property name="testsRan" value="8"/>
+            <property name="passing" value="8"/>
+            <property name="failing" value="0"/>
+            <property name="skipped" value="0"/>
+            <property name="passRate" value="100%"/>
+            <property name="failRate" value="0%"/>
+            <property name="testStartTime" value="Mon May 05 2025 22:20:24"/>
+            <property name="testSetupTimeInMs" value="0"/>
+            <property name="testExecutionTime" value="35.11 s"/>
+            <property name="testTotalTime" value="35.11 s"/>
+            <property name="commandTime" value="0.19 s"/>
+            <property name="hostname" value="https://playful-bear-bv0i3j-dev-ed.trailblaze.my.salesforce.com"/>
+            <property name="orgId" value="00Dd200000BWhNAEA1"/>
+            <property name="username" value="ai.dahoumane@playful-bear-bv0i3j.com"/>
+            <property name="testRunId" value="707d200000BwOYN"/>
+            <property name="userId" value="005d2000006ogYTAAY"/>
+            <property name="coveredLines" value="114"/>
+            <property name="testRunCoverage" value="92%"/>
+            <property name="orgWideCoverage" value="89%"/>
+        </properties>
+        <testcase name="test_RevenueCumulative_MultipleOrders" classname="OrderTriggerHandlerTest" time="0.95">
+        </testcase>
+        <testcase name="test_getTeamOrders_and_TotalSum" classname="MyTeamOrdersControllerTest" time="2.25">
+        </testcase>
+        <testcase name="test_manual_schedule_executesSchedulerLogic" classname="UpdateAllAccountsSchedulerTest" time="0.30">
+        </testcase>
+        <testcase name="test_scheduleWeeklyBatch_createsJob" classname="UpdateAllAccountsSchedulerTest" time="0.31">
+        </testcase>
+        <testcase name="test_batch_adds_revenue_to_existing_CA" classname="UpdateAllAccountsBatchTest" time="1.53">
+        </testcase>
+        <testcase name="test_batch_performance_with_500_accounts" classname="UpdateAllAccountsBatchTest" time="29.17">
+        </testcase>
+        <testcase name="test_batch_with_activated_orders_but_no_orderitems" classname="UpdateAllAccountsBatchTest" time="0.53">
+        </testcase>
+        <testcase name="test_batch_with_no_activated_orders" classname="UpdateAllAccountsBatchTest" time="0.67">
+        </testcase>
+    </testsuite>
+</testsuites>
