@@ -1,30 +1,39 @@
 @isTest
 private class UpdateAllAccountsBatchTest {
 
+    /**
+     * Régression : le batch ajoutait le total au CA existant, donc le CA
+     * gonflait à chaque passage. Deux passages doivent donner le même CA.
+     */
     @isTest
-    static void test_batch_adds_revenue_to_existing_CA() {
-        User testUser = TestDataFactory.createTestUser('commercial', true);
-        System.runAs(testUser) {
-            List<Account> accounts = TestDataFactory.createAccounts(3, 'Client', 1000);
-            List<Product2> products = TestDataFactory.createProducts(2, 'Clothes');
-            List<PricebookEntry> pbes = TestDataFactory.createPricebookEntries(products, 50);
-            List<Order> orders = TestDataFactory.createOrders(accounts, 2, 'Draft');
-            List<OrderItem> items = TestDataFactory.createOrderItems(orders, pbes, 1, 3);
+    static void test_batch_replaces_CA_and_can_be_run_twice() {
+        List<Account> accounts = TestDataFactory.createAccounts(3, 'Client', 1000);
+        List<Product2> products = TestDataFactory.createProducts(1, 'Clothes');
+        List<PricebookEntry> pbes = TestDataFactory.createPricebookEntries(products, 50);
 
-            for (Order o : orders) {
-                o.Status = 'Activated';
-            }
-            update orders;
+        List<Order> orders = TestDataFactory.generateOrders(accounts, 2, 'Draft');
+        for (Order o : orders) {
+            o.ShipmentCost__c = 10;
+        }
+        insert orders;
+        TestDataFactory.createOrderItems(orders, pbes, 2, 2);
 
-            Test.startTest();
-            Database.executeBatch(new UpdateAllAccountsBatch(), 200);
-            Test.stopTest();
+        for (Order o : orders) {
+            o.Status = 'Activated';
+        }
+        update orders;
 
-            List<Account> updated = [SELECT Chiffre_d_affaire__c FROM Account WHERE Id IN :accounts];
-            for (Account acc : updated) {
-                System.assert(acc.Chiffre_d_affaire__c > 1000,
-                    '💥 Le CA doit avoir augmenté après le batch');
-            }
+        Test.startTest();
+        Database.executeBatch(new UpdateAllAccountsBatch(), 200);
+        Database.executeBatch(new UpdateAllAccountsBatch(), 200);
+        Test.stopTest();
+
+        // 2 commandes × (2 × 50 - 10 de livraison) = 180
+        List<Account> updated = [SELECT Chiffre_d_affaire__c FROM Account WHERE Id IN :accounts];
+        System.assertEquals(3, updated.size());
+        for (Account acc : updated) {
+            System.assertEquals(180, acc.Chiffre_d_affaire__c,
+                '💥 Le CA doit être le total recalculé, sans cumul avec la valeur précédente.');
         }
     }
 

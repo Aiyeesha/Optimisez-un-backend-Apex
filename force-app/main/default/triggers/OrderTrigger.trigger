@@ -1,14 +1,14 @@
 trigger OrderTrigger on Order (before insert, before update, after update) {
 
-    if (Trigger.isBefore && Trigger.isInsert && TriggerHelper.isFirstRun('Order_beforeInsert')) {
+    if (Trigger.isBefore && Trigger.isInsert) {
         OrderTriggerHandler.beforeInsert(Trigger.new);
     }
 
-    if (Trigger.isBefore && Trigger.isUpdate && TriggerHelper.isFirstRun('Order_beforeUpdate')) {
+    if (Trigger.isBefore && Trigger.isUpdate) {
         OrderTriggerHandler.beforeUpdate(Trigger.new, Trigger.oldMap);
     }
 
-    if (Trigger.isAfter && Trigger.isUpdate && TriggerHelper.isFirstRun('Order_afterUpdate')) {
+    if (Trigger.isAfter && Trigger.isUpdate) {
         OrderTriggerHandler.afterUpdate(Trigger.new, Trigger.oldMap);
     }
 }
