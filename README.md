@@ -1,7 +1,9 @@
 # Optimisez-un-backend-Apex
 
+> **Projet de formation** OpenClassrooms (titre RNCP niveau 6), réalisé sur un scénario d'entreprise fictif. Ce n'est pas une mission client.
+
 ## Contexte  
-Ce projet regroupe les développements Apex réalisés pour FASHA, multinationale de distribution de vêtements, dans le cadre d’une mission SFQUAL.  
+Ce projet regroupe les développements Apex réalisés pour FASHA, multinationale de distribution de vêtements dans le scénario de la formation.  
 Il vise à :
 - Calculer et mettre à jour le chiffre d’affaires des comptes (`Chiffre_d_affaire__c`) de manière bulkifiée et asynchrone.
 - Calculer et maintenir le `NetAmount__c` des commandes (`Order`) avant insertion et mise à jour.
@@ -19,7 +21,6 @@ force-app/main/default/
 │   ├── AccountService.cls
 │   ├── MyTeamOrdersController.cls
 │   ├── OrderTriggerHandler.cls
-│   ├── TriggerHelper.cls
 │   ├── UpdateAccountRevenueAsync.cls
 │   ├── UpdateAllAccountsBatch.cls
 │   ├── UpdateAllAccountsScheduler.cls
@@ -33,8 +34,7 @@ force-app/main/default/
 │   ├── MyTeamOrdersControllerTest.cls
 │   ├── OrderTriggerHandlerTest.cls
 │   ├── UpdateAllAccountsBatchTest.cls
-│   ├── UpdateAllAccountsSchedulerTest.cls
-│   └── TriggerHelperTest.cls
+│   └── UpdateAllAccountsSchedulerTest.cls
 │
 ├── pages/                     # Pages Visualforce
 │   └── MyTeamOrders.page
@@ -83,8 +83,9 @@ force-app/main/default/
 - `(UnitPrice * Quantity)` de tous les OrderItem - `ShipmentCost__c` de la commande.
 
 ### 💰 Mise à jour du chiffre d’affaires `Chiffre_d_affaire__c`
+- CA = somme des `NetAmount__c` (frais de livraison déduits) des commandes activées. Règle unique dans `AccountService`, utilisée par le trigger et par le batch
 - Déclenchée automatiquement via trigger (`after update`) → `@future`
-- Calcul global via Batch Apex → planifié chaque semaine (dimanche à 22h)
+- Recalcul global via Batch Apex → planifié chaque semaine (dimanche à 22h). La valeur est remplacée, jamais cumulée : le batch peut être relancé sans risque
 
 ### 👥 Visualisation des commandes d’équipe
 - `MyTeamOrdersController` permet d’afficher les commandes de tous les utilisateurs ayant le même `UserRoleId`.
@@ -98,8 +99,8 @@ force-app/main/default/
 - **Code 100 % bulkifié** (aucune requête ni DML en boucle).
 - **Utilisation de collections (Set, Map)** pour optimiser le traitement.
 - **Asynchrone** : `@future`, `Batchable`, `Schedulable`
-- **Tests unitaires robustes**, avec `TestDataFactory`, `@testSetup`, couverture > 85 %.
-- **Sécurité** : `with sharing`, vérifications FLS explicites.
+- **Tests unitaires robustes**, avec `TestDataFactory`, `@testSetup`, couverture de 89 % au dernier rapport (mai 2025, dossier `test-results/`). Ce rapport est antérieur à la correction du calcul du CA : les tests sont à relancer.
+- **Sécurité** : `with sharing` et contrôle FLS sur `MyTeamOrdersController`. `AccountService` est en `without sharing`, car le CA est un total système.
 - **Lisibilité** : documentation et commentaires ApexDoc, conventions de nommage claires.
 
 ---
@@ -112,4 +113,4 @@ force-app/main/default/
 
 ## Auteur
 
-Mission réalisée par Aïcha Imène DAHOUMANE — développeuse & administratrice Salesforce.
+Projet réalisé par Aïcha Imène DAHOUMANE, dans le cadre du titre RNCP niveau 6 « Développeur Concepteur Logiciel » (OpenClassrooms, spécialisation Salesforce).

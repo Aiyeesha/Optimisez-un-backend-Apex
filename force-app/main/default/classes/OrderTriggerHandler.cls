@@ -10,12 +10,10 @@ public with sharing class OrderTriggerHandler {
 
     public static void afterUpdate(List<Order> newOrders, Map<Id, Order> oldMap) {
         List<Order> justActivated = getNewlyActivatedOrders(newOrders, oldMap);
-        System.debug('📌 Orders activées à traiter = ' + justActivated.size());
-
         if (!justActivated.isEmpty()) {
-            List<Id> orderIds = new List<Id>();
-            for (Order o : justActivated) orderIds.add(o.Id);
-            UpdateAccountRevenueAsync.updateAccounts(orderIds);
+            Set<Id> accountIds = new Set<Id>();
+            for (Order o : justActivated) accountIds.add(o.AccountId);
+            UpdateAccountRevenueAsync.updateAccounts(accountIds);
         }
     }
 
@@ -67,73 +65,5 @@ public with sharing class OrderTriggerHandler {
     @TestVisible
     public static void testCalculateNetAmount(List<Order> orders) {
         calculateNetAmount(orders);
-    }
-
-    public static void updateAccountRevenue(List<Order> orders) {
-        Set<Id> accountIds = new Set<Id>();
-        Set<Id> orderIds = new Set<Id>();
-        Map<Id, Decimal> shippingMap = new Map<Id, Decimal>();
-
-        for (Order o : orders) {
-            if (o.AccountId != null) accountIds.add(o.AccountId);
-            if (o.Id != null) orderIds.add(o.Id);
-            if (o.ShipmentCost__c != null) shippingMap.put(o.Id, o.ShipmentCost__c);
-        }
-
-        if (accountIds.isEmpty() || orderIds.isEmpty()) {
-            System.debug('⚠️ Aucun compte ou commande valide à traiter.');
-            return;
-        }
-
-        // ✅ Requête correcte (pas de calcul dans le SOQL)
-        List<OrderItem> items = [
-            SELECT OrderId, UnitPrice, Quantity
-            FROM OrderItem
-            WHERE OrderId IN :orderIds
-        ];
-
-        // 🔢 Calcul du total brut par commande
-        Map<Id, Decimal> orderTotals = new Map<Id, Decimal>();
-        for (OrderItem item : items) {
-            Decimal price = item.UnitPrice != null ? item.UnitPrice : 0;
-            Decimal qty = item.Quantity != null ? item.Quantity : 0;
-            Decimal lineTotal = price * qty;
-
-            Decimal current = orderTotals.containsKey(item.OrderId)
-                ? orderTotals.get(item.OrderId) : 0;
-
-            orderTotals.put(item.OrderId, current + lineTotal);
-        }
-
-        // 📊 Agrégation des NetAmounts par compte
-        Map<Id, Decimal> revenueByAccount = new Map<Id, Decimal>();
-        for (Order o : orders) {
-            Decimal total = orderTotals.containsKey(o.Id) ? orderTotals.get(o.Id) : 0;
-            Decimal shipping = shippingMap.containsKey(o.Id) ? shippingMap.get(o.Id) : 0;
-            Decimal net = total - shipping;
-
-            if (o.AccountId != null) {
-                Decimal current = revenueByAccount.containsKey(o.AccountId)
-                    ? revenueByAccount.get(o.AccountId) : 0;
-                revenueByAccount.put(o.AccountId, current + net);
-
-                System.debug('📦 Order ' + o.Id + ' -> Compte ' + o.AccountId +
-                    ' | Net = ' + net + ' | Cumul = ' + revenueByAccount.get(o.AccountId));
-            }
-        }
-
-        // 🛠 Mise à jour finale
-        List<Account> updates = new List<Account>();
-        for (Id accId : revenueByAccount.keySet()) {
-            updates.add(new Account(
-                Id = accId,
-                Chiffre_d_affaire__c = revenueByAccount.get(accId)
-            ));
-        }
-
-        if (!updates.isEmpty()) {
-            update updates;
-            System.debug('✅ ' + updates.size() + ' comptes mis à jour avec le nouveau CA.');
-        }
     }
 }
