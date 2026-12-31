@@ -56,11 +56,11 @@ static void test_revenueCalculation_nullValues() {
     );
     insert o;
 
-    // ✅ Utilise 0 au lieu de null pour contourner la contrainte système
+    // Prix à 0 : Salesforce refuse une ligne de commande avec une quantité de 0
     OrderItem oi = new OrderItem(
         OrderId = o.Id,
         PricebookEntryId = pbe.Id,
-        Quantity = 0,
+        Quantity = 1,
         UnitPrice = 0
     );
     insert oi;
@@ -71,7 +71,7 @@ static void test_revenueCalculation_nullValues() {
     Map<Id, Decimal> revenue = AccountService.calculateRevenueByAccount(new Set<Id>{acc.Id});
 
     System.assertEquals(1, revenue.size(), '💥 Le compte doit être présent même si le CA est nul');
-    System.assertEquals(0, revenue.get(acc.Id), '💥 CA nul attendu avec UnitPrice et Quantity à 0');
+    System.assertEquals(0, revenue.get(acc.Id), '💥 CA nul attendu avec un prix unitaire à 0');
 }
 
 }
