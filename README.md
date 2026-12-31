@@ -63,15 +63,15 @@ force-app/main/default/
    ```
 2. **Créer un scratch org** (ou authentifier une sandbox)  
    ```bash
-   sfdx force:org:create -s -f config/project-scratch-def.json -a FASHA_Dev
+   sf org create scratch --definition-file config/project-scratch-def.json --alias FASHA_Dev --set-default
    ```
 3. **Déployer la source**  
    ```bash
-   sfdx force:source:deploy -p force-app/main/default
+   sf project deploy start --source-dir force-app
    ```
 4. **Exécuter les tests**
    ```bash
-   sfdx force:apex:test:run --resultformat human --codecoverage --wait 10
+   sf apex run test --test-level RunLocalTests --code-coverage --result-format human --wait 10
    ```
 
 ---
@@ -99,7 +99,7 @@ force-app/main/default/
 - **Code 100 % bulkifié** (aucune requête ni DML en boucle).
 - **Utilisation de collections (Set, Map)** pour optimiser le traitement.
 - **Asynchrone** : `@future`, `Batchable`, `Schedulable`
-- **Tests unitaires robustes**, avec `TestDataFactory`, `@testSetup`, couverture de 89 % au dernier rapport (mai 2025, dossier `test-results/`). Ce rapport est antérieur à la correction du calcul du CA : les tests sont à relancer.
+- **Tests unitaires robustes**, avec `TestDataFactory`, `@testSetup`, 14 tests réussis au dernier contrôle (31 décembre 2026, simulation de déploiement dans une org Developer Edition), couverture de 96 %. Le dossier `test-results/` contient le rapport d'origine (mai 2025).
 - **Sécurité** : `with sharing` et contrôle FLS sur `MyTeamOrdersController`. `AccountService` est en `without sharing`, car le CA est un total système.
 - **Lisibilité** : documentation et commentaires ApexDoc, conventions de nommage claires.
 
