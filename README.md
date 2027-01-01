@@ -99,7 +99,7 @@ force-app/main/default/
 - **Code 100 % bulkifié** (aucune requête ni DML en boucle).
 - **Utilisation de collections (Set, Map)** pour optimiser le traitement.
 - **Asynchrone** : `@future`, `Batchable`, `Schedulable`
-- **Tests unitaires robustes**, avec `TestDataFactory`, `@testSetup`, 14 tests réussis au dernier contrôle (31 décembre 2026, simulation de déploiement dans une org Developer Edition), couverture de 96 %. Le dossier `test-results/` contient le rapport d'origine (mai 2025).
+- **Tests unitaires robustes**, avec `TestDataFactory`, `@testSetup`, 14 tests réussis au dernier contrôle (1er janvier 2027, simulation de déploiement dans une org Developer Edition), couverture de 96 %. Rapport : `test-results/test-result-2027-01-01.txt`. Les autres fichiers du dossier sont ceux du rapport d'origine (juin 2025, 8 tests).
 - **Sécurité** : `with sharing` et contrôle FLS sur `MyTeamOrdersController`. `AccountService` est en `without sharing`, car le CA est un total système.
 - **Lisibilité** : documentation et commentaires ApexDoc, conventions de nommage claires.
 
