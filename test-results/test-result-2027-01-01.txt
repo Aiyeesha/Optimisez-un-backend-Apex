@@ -1,0 +1,30 @@
+Rapport de tests Apex - 1er janvier 2027
+Simulation de déploiement (dry-run) dans une org Developer Edition
+
+Tests lancés : 14   Échecs : 0
+
+Réussi  AccountServiceTest.test_revenueCalculation_basic
+Réussi  AccountServiceTest.test_revenueCalculation_emptyAccountSet
+Réussi  AccountServiceTest.test_revenueCalculation_nullValues
+Réussi  MyTeamOrdersControllerTest.test_getTeamOrders_and_totalOrderSum_with_TestDataFactory
+Réussi  MyTeamOrdersControllerTest.test_userSansRole_et_refresh
+Réussi  OrderTriggerHandlerTest.test_activating_orders_one_after_the_other_keeps_the_full_CA
+Réussi  OrderTriggerHandlerTest.test_activation_updates_CA_net_of_shipment_cost
+Réussi  OrderTriggerHandlerTest.test_more_than_200_orders_in_one_update_are_all_processed
+Réussi  UpdateAllAccountsBatchTest.test_batch_performance_with_500_accounts
+Réussi  UpdateAllAccountsBatchTest.test_batch_replaces_CA_and_can_be_run_twice
+Réussi  UpdateAllAccountsBatchTest.test_batch_with_activated_orders_but_no_orderitems
+Réussi  UpdateAllAccountsBatchTest.test_batch_with_no_activated_orders
+Réussi  UpdateAllAccountsSchedulerTest.test_manual_schedule_executesSchedulerLogic
+Réussi  UpdateAllAccountsSchedulerTest.test_scheduleWeeklyBatch_createsJob
+
+Couverture par classe
+AccountService                100 %
+MyTeamOrdersController        100 %
+OrderTrigger                  100 %
+OrderTriggerHandler           95 %
+UpdateAccountRevenueAsync     100 %
+UpdateAllAccountsBatch        100 %
+UpdateAllAccountsScheduler    80 %
+
+Couverture totale : 96 %
